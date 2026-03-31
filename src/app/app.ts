@@ -1,12 +1,28 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
+import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  standalone: true,
+  imports: [ReactiveFormsModule], // ✅ IMPORTANT
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
 export class App {
-  protected readonly title = signal('angular-form-demo');
+  itemForm: FormGroup;
+  items: any[] = [];
+
+  constructor(private fb: FormBuilder) {
+    this.itemForm = this.fb.group({
+      title: ['', Validators.required],
+      description: ['', Validators.required]
+    });
+  }
+
+  addItem() {
+    if (this.itemForm.valid) {
+      this.items.push(this.itemForm.value);
+      this.itemForm.reset();
+    }
+  }
 }
